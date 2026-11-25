@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// Paste this into Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Member profiles. Members can't make themselves admin; set
+    // role: "admin" by hand in the Firebase console.
+    //
+    // A profile picture is required at sign-up (stored as a small base64
+    // JPEG in "photo"). The church is chosen once: members can never change
+    // churchId or email afterwards; only admins can.
+    function validPhoto(data) {
+      return data.photo is string && data.photo.size() > 100
+        && data.photo.size() < 300000;
+    }
+
+    // First name, last name and phone are required on every new profile.
+    function requiredText(data, field) {
+      return data[field] is string && data[field].size() > 0;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'member'
+        && requiredText(request.resource.data, 'firstName')
+        && requiredText(request.resource.data, 'lastName')
+        && requiredText(request.resource.data, 'phone')
+        && request.resource.data.phone.matches('[+]?[0-9]{10,15}')
+        && request.resource.data.churchId is string
+        && request.resource.data.churchId.size() > 0
+        && validPhoto(request.resource.data);
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.churchId == resource.data.churchId
+        && request.resource.data.email == resource.data.email
+        && (!('photo' in request.resource.data) || validPhoto(request.resource.data)));
+      allow delete: if isAdmin();
+    }
+
+    // Services (one QR code each). Only admins create or change them.
+    match /services/{serviceId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Home feed posts (announcements, events, verses).
+    match /announcements/{postId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Check-ins. The document id is "{serviceId}_{uid}", so a second check-in
+    // to the same service would be an update, which is never allowed.
+    match /attendance/{recordId} {
+      allow get: if isAdmin() ||
+        (signedIn() && recordId.matches('.+_' + request.auth.uid));
+      allow list: if isAdmin() ||
+        (signedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && recordId == request.resource.data.serviceId + '_' + request.auth.uid
+        && request.resource.data.timestamp == request.time
+        && get(/databases/$(database)/documents/services/$(request.resource.data.serviceId)).data.active == true
+        && request.resource.data.churchId ==
+           get(/databases/$(database)/documents/services/$(request.resource.data.serviceId)).data.churchId;
+
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}
