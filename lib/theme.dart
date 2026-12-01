@@ -1,15 +1,13 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
-/// Brand colors: white + blue in light mode, near-black + blue in dark mode.
 class AppColors {
   static const blue = Color(0xFF2563EB);
-  static const blueBright = Color(0xFF5B8CFF); // primary on dark backgrounds
+  static const blueBright = Color(0xFF5B8CFF);
   static const blueDeep = Color(0xFF1E3A8A);
   static const ink = Color(0xFF0B1220);
   static const night = Color(0xFF07080C);
 
-  /// Gradient used on hero cards (verse of the day).
   static List<Color> heroGradient(Brightness b) => b == Brightness.dark
       ? const [Color(0xFF2F5BFF), Color(0xFF14224F)]
       : const [Color(0xFF2563EB), Color(0xFF1E3A8A)];

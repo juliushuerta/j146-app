@@ -19,8 +19,6 @@ import '../profile_form_screen.dart';
 import 'my_attendance_screen.dart';
 import 'scan_screen.dart';
 
-/// The member's home feed. Everything below the check-in card stays locked
-/// until the member has checked in to a service today.
 class MemberHome extends StatefulWidget {
   const MemberHome({super.key, required this.user});
 
@@ -44,7 +42,6 @@ class _MemberHomeState extends State<MemberHome> {
   @override
   void didUpdateWidget(MemberHome old) {
     super.didUpdateWidget(old);
-    // An admin moved this member to another church.
     if (old.user.churchId != widget.user.churchId) {
       Push.subscribeMember(widget.user.churchId);
     }
@@ -120,7 +117,6 @@ class _MemberHomeState extends State<MemberHome> {
           return StreamBuilder<List<Announcement>>(
             stream: _posts,
             builder: (context, postSnap) {
-              // Every church's posts are visible to everyone, no scan needed.
               final posts = postSnap.data ?? const <Announcement>[];
               return ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -172,12 +168,8 @@ class _MemberHomeState extends State<MemberHome> {
   }
 
   List<Widget> _feed(BuildContext context, List<Announcement> posts) {
-    // Newest verse on top as the Verse of the Day.
     final verse = posts.where((p) => p.kind == PostKind.verse).firstOrNull;
 
-    // One timeline of announcements and events from every church, newest
-    // first. Pinned posts stay at the top. Events whose date has passed
-    // are left out.
     final timeline = posts
         .where((p) =>
             p.kind == PostKind.announcement ||

@@ -5,7 +5,6 @@ import '../models/app_user.dart';
 import '../screens/profile_form_screen.dart';
 import 'user_avatar.dart';
 
-/// App bar menu with the user's name, edit profile and sign out.
 class ProfileMenu extends StatelessWidget {
   const ProfileMenu({super.key, required this.user});
 

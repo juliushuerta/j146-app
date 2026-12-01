@@ -6,7 +6,6 @@ import '../theme.dart';
 import '../utils.dart';
 import '../widgets/post_cards.dart';
 
-/// The full text of an announcement, event or verse.
 class PostDetailScreen extends StatelessWidget {
   const PostDetailScreen({super.key, required this.post});
 

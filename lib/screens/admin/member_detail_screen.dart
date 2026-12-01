@@ -11,7 +11,6 @@ import '../../widgets/common.dart';
 import '../../widgets/pressable.dart';
 import '../../widgets/user_avatar.dart';
 
-/// A member's details and every service they've attended.
 class MemberDetailScreen extends StatefulWidget {
   const MemberDetailScreen({super.key, required this.member});
 
@@ -24,7 +23,6 @@ class MemberDetailScreen extends StatefulWidget {
 class _MemberDetailScreenState extends State<MemberDetailScreen> {
   late final _records = Db.watchForMember(widget.member.uid);
 
-  /// Kept live so changes (like a new church) show right away.
   late AppUser _member = widget.member;
   StreamSubscription<AppUser?>? _profile;
 
@@ -142,7 +140,6 @@ class _MemberDetailScreenState extends State<MemberDetailScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
-              // Header
               Center(child: UserAvatar(name: m.name, photo: m.photo, size: 96)),
               const SizedBox(height: 12),
               Text(m.name,
@@ -161,7 +158,6 @@ class _MemberDetailScreenState extends State<MemberDetailScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Stats
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 18),
                 decoration: BoxDecoration(
@@ -181,7 +177,6 @@ class _MemberDetailScreenState extends State<MemberDetailScreen> {
               ),
               const SizedBox(height: 12),
 
-              // Details
               Container(
                 decoration: BoxDecoration(
                   color: scheme.surfaceContainer,

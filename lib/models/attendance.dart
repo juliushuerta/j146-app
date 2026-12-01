@@ -1,7 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-/// One check-in, stored at `attendance/{serviceId}_{uid}` so a member can
-/// only check in once per service.
 class Attendance {
   const Attendance({
     required this.id,
@@ -21,7 +19,6 @@ class Attendance {
   final String uid;
   final String serviceId;
 
-  /// The church where the service was held.
   final String churchId;
   final String serviceName;
   final DateTime serviceStartsAt;
@@ -29,11 +26,9 @@ class Attendance {
   final String memberEmail;
   final String memberPhone;
 
-  /// The member's own church (church originated) at check-in time.
   final String memberChurchId;
   final DateTime checkedInAt;
 
-  /// Attended a service at a church other than their own.
   bool get isVisit =>
       memberChurchId.isNotEmpty && churchId.isNotEmpty && churchId != memberChurchId;
 
@@ -51,7 +46,6 @@ class Attendance {
       memberEmail: d['memberEmail'] as String? ?? '',
       memberPhone: d['memberPhone'] as String? ?? '',
       memberChurchId: d['memberChurchId'] as String? ?? '',
-      // Null for a moment right after check-in, until the server sets it.
       checkedInAt: (d['timestamp'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );
   }

@@ -7,7 +7,6 @@ import '../../models/announcement.dart';
 import '../../widgets/common.dart';
 import '../post_detail_screen.dart';
 
-/// Create or edit an announcement, event or verse.
 class EditPostScreen extends StatefulWidget {
   const EditPostScreen({super.key, this.existing, required this.author});
 
@@ -33,7 +32,6 @@ class _EditPostScreenState extends State<EditPostScreen> {
 
   bool get _isNew => widget.existing == null;
 
-  /// Only new announcements and events can send a push.
   bool get _canNotify => _isNew && _kind != PostKind.verse;
 
   @override

@@ -11,7 +11,6 @@ import '../../utils.dart';
 import '../../widgets/common.dart';
 import '../../widgets/pressable.dart';
 
-/// A service's QR code, check-in switch and the list of who attended.
 class ServiceDetailScreen extends StatefulWidget {
   const ServiceDetailScreen({super.key, required this.serviceId});
 
@@ -108,7 +107,6 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            // Hero: the QR code on a white card (QR codes need white).
             Container(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
               decoration: BoxDecoration(

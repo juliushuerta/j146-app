@@ -13,7 +13,6 @@ final _navigatorKey = GlobalKey<NavigatorState>();
 final _messengerKey = GlobalKey<ScaffoldMessengerState>();
 
 Future<void> main() async {
-  // The native splash (same logo and color) stays up until the first frame.
   WidgetsFlutterBinding.ensureInitialized();
   Object? setupError;
   Future<void>? signedOut;
@@ -21,7 +20,6 @@ Future<void> main() async {
     await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform);
     await Push.init(_messengerKey);
-    // Every fresh start of the app begins at the login screen.
     await FirebaseAuth.instance.signOut();
     signedOut = FirebaseAuth.instance.authStateChanges().first;
   } catch (e) {

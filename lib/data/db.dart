@@ -9,7 +9,6 @@ import '../models/attendance.dart';
 import '../models/church_service.dart';
 import '../utils.dart';
 
-/// All Firestore reads and writes. Access is enforced by firestore.rules.
 class Db {
   static final _fs = FirebaseFirestore.instance;
 
@@ -20,16 +19,11 @@ class Db {
   static CollectionReference<Map<String, dynamic>> get _attendance =>
       _fs.collection('attendance');
 
-  // ---- Users ----
-
-  /// Emits null while the user has an account but no profile yet.
   static Stream<AppUser?> watchUser(String uid) => _users
       .doc(uid)
       .snapshots()
       .map((d) => d.exists ? AppUser.fromDoc(d) : null);
 
-  /// Creates the profile at sign-up. [churchId] and [photo] (JPEG bytes)
-  /// are required here; the church can't be changed later by the member.
   static Future<void> createProfile({
     required String uid,
     required String firstName,
@@ -53,7 +47,6 @@ class Db {
         'createdAt': FieldValue.serverTimestamp(),
       });
 
-  /// Updates what a member may change. Never touches church or role.
   static Future<void> updateProfile({
     required String uid,
     required String firstName,
@@ -71,18 +64,13 @@ class Db {
         if (newPhoto != null) 'photo': base64Encode(newPhoto),
       });
 
-  /// Admin only (the rules block members from changing their own church).
-  /// Past attendance records keep the church the member had at the time.
   static Future<void> setUserChurch(String uid, String churchId) =>
       _users.doc(uid).update({'churchId': churchId});
 
-  /// Admin only.
   static Stream<List<AppUser>> watchAllUsers() => _users
       .orderBy('name')
       .snapshots()
       .map((s) => s.docs.map(AppUser.fromDoc).toList());
-
-  // ---- Services ----
 
   static Stream<List<ChurchService>> watchServices() => _services
       .orderBy('startsAt', descending: true)
@@ -99,7 +87,6 @@ class Db {
     return d.exists ? ChurchService.fromDoc(d) : null;
   }
 
-  /// Admin only. Returns the new service's id.
   static Future<String> createService({
     required String churchId,
     required String name,
@@ -115,16 +102,12 @@ class Db {
     return ref.id;
   }
 
-  /// Admin only.
   static Future<void> setServiceActive(String id, bool active) =>
       _services.doc(id).update({'active': active});
-
-  // ---- Announcements ----
 
   static CollectionReference<Map<String, dynamic>> get _announcements =>
       _fs.collection('announcements');
 
-  /// Pinned first, then newest first.
   static Stream<List<Announcement>> watchAnnouncements() => _announcements
       .orderBy('createdAt', descending: true)
       .limit(200)
@@ -135,9 +118,6 @@ class Db {
           return b.createdAt.compareTo(a.createdAt);
         }));
 
-  /// Admin only. Creates the post when [id] is null. With [notify], the
-  /// Cloud Function in functions/ sends a push to the post's church (new
-  /// announcements and events only; edits never notify).
   static Future<void> saveAnnouncement(String? id, Announcement a,
       {bool notify = false}) {
     if (id == null) {
@@ -150,15 +130,11 @@ class Db {
     return _announcements.doc(id).update(a.toData());
   }
 
-  /// Admin only.
   static Future<void> setPinned(String id, bool pinned) =>
       _announcements.doc(id).update({'pinned': pinned});
 
-  /// Admin only.
   static Future<void> deleteAnnouncement(String id) =>
       _announcements.doc(id).delete();
-
-  // ---- Attendance ----
 
   static String _attendanceId(String serviceId, String uid) =>
       '${serviceId}_$uid';
@@ -180,14 +156,12 @@ class Db {
         'timestamp': FieldValue.serverTimestamp(),
       });
 
-  /// Newest first.
   static Stream<List<Attendance>> watchForMember(String uid) => _attendance
       .where('uid', isEqualTo: uid)
       .snapshots()
       .map((s) => s.docs.map(Attendance.fromDoc).toList()
         ..sort((a, b) => b.checkedInAt.compareTo(a.checkedInAt)));
 
-  /// Admin only. In check-in order.
   static Stream<List<Attendance>> watchForService(String serviceId) =>
       _attendance
           .where('serviceId', isEqualTo: serviceId)
@@ -195,7 +169,6 @@ class Db {
           .map((s) => s.docs.map(Attendance.fromDoc).toList()
             ..sort((a, b) => a.checkedInAt.compareTo(b.checkedInAt)));
 
-  /// Admin only.
   static Future<int> countForService(String serviceId) async {
     final snap = await _attendance
         .where('serviceId', isEqualTo: serviceId)

@@ -7,7 +7,6 @@ import '../theme.dart';
 import '../utils.dart';
 import 'pressable.dart';
 
-/// Large blue gradient card for the Verse of the Day.
 class VerseCard extends StatelessWidget {
   const VerseCard({super.key, required this.post, required this.onTap});
 
@@ -99,7 +98,6 @@ class VerseCard extends StatelessWidget {
   }
 }
 
-/// Compact card for an upcoming event, used in a sideways-scrolling row.
 class EventCard extends StatelessWidget {
   const EventCard({super.key, required this.post, required this.onTap});
 
@@ -189,7 +187,6 @@ class EventCard extends StatelessWidget {
   }
 }
 
-/// Feed card for any post: kind, title, a preview of the message, date.
 class PostCard extends StatelessWidget {
   const PostCard({super.key, required this.post, required this.onTap});
 

@@ -1,7 +1,3 @@
-/// The churches members belong to and attend.
-///
-/// To rename a church, change only its name. Keep the id the same: ids are
-/// stored on member profiles, services and attendance records.
 class Church {
   const Church(this.id, this.name);
 

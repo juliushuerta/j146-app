@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../churches.dart';
 
-/// A horizontal row of chips: All, then each church. Null means All.
 class ChurchFilter extends StatelessWidget {
   const ChurchFilter({super.key, required this.value, required this.onChanged});
 

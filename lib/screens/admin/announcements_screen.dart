@@ -7,13 +7,9 @@ import '../../widgets/post_cards.dart';
 import '../../widgets/pressable.dart';
 import 'edit_post_screen.dart';
 
-/// Admin list of every post (announcements, events, verses). Events whose
-/// day is over are moved to a collapsed "Past events" section; members no
-/// longer see them.
 class AnnouncementsScreen extends StatefulWidget {
   const AnnouncementsScreen({super.key, required this.author});
 
-  /// Saved on new posts as "by …".
   final String author;
 
   @override

@@ -1,7 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-/// A service (or event) at one church, stored at `services/{id}`.
-/// Each service has its own QR code.
 class ChurchService {
   const ChurchService({
     required this.id,
@@ -16,7 +14,6 @@ class ChurchService {
   final String name;
   final DateTime startsAt;
 
-  /// Members can check in only while this is true.
   final bool active;
 
   factory ChurchService.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {

@@ -9,8 +9,6 @@ import 'login_screen.dart';
 import 'member/member_home.dart';
 import 'profile_form_screen.dart';
 
-/// Shows login when signed out, profile setup if the profile is missing,
-/// otherwise the member or admin home depending on the user's role.
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 

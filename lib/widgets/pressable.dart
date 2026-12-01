@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Shrinks slightly while pressed and springs back, with a light haptic tap,
-/// instead of the usual ripple.
 class Pressable extends StatefulWidget {
   const Pressable({
     super.key,
@@ -53,14 +51,12 @@ class _PressableState extends State<Pressable> {
   }
 }
 
-/// An icon inside a round tinted circle.
 class IconBadge extends StatelessWidget {
   const IconBadge(this.icon, {super.key, this.size = 44, this.filled = false});
 
   final IconData icon;
   final double size;
 
-  /// Solid brand blue instead of a light tint.
   final bool filled;
 
   @override
@@ -82,8 +78,6 @@ class IconBadge extends StatelessWidget {
   }
 }
 
-/// A rounded list row: leading badge, title, optional subtitle and trailing.
-/// Presses in when [onTap] is set.
 class AppTile extends StatelessWidget {
   const AppTile({
     super.key,
@@ -142,7 +136,6 @@ class AppTile extends StatelessWidget {
   }
 }
 
-/// A round avatar with the first letter of a name.
 class InitialAvatar extends StatelessWidget {
   const InitialAvatar(this.name, {super.key, this.size = 44});
 
@@ -171,13 +164,11 @@ class InitialAvatar extends StatelessWidget {
   }
 }
 
-/// A small rounded label, e.g. "Open", "Closed", "Admin".
 class StatusPill extends StatelessWidget {
   const StatusPill(this.text, {super.key, this.strong = false, this.icon});
 
   final String text;
 
-  /// Solid blue (true) or quiet grey (false).
   final bool strong;
   final IconData? icon;
 
@@ -207,7 +198,6 @@ class StatusPill extends StatelessWidget {
   }
 }
 
-/// A round icon with a label under it, for a row of quick actions.
 class QuickAction extends StatelessWidget {
   const QuickAction({
     super.key,

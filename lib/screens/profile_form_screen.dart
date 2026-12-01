@@ -15,16 +15,13 @@ import 'login_screen.dart' show authErrorMessage;
 
 enum _Mode { signup, complete, edit }
 
-/// Sign-up form; also used to finish a missing profile and to edit one.
 class ProfileFormScreen extends StatefulWidget {
-  /// New account: photo, email, password and profile details.
   const ProfileFormScreen.signup({super.key})
       : _mode = _Mode.signup,
         existing = null,
         uid = null,
         email = null;
 
-  /// Signed in, but the profile was never saved.
   const ProfileFormScreen.complete({
     super.key,
     required String this.uid,
@@ -32,7 +29,6 @@ class ProfileFormScreen extends StatefulWidget {
   })  : _mode = _Mode.complete,
         existing = null;
 
-  /// Edit an existing profile. Church and email can't be changed here.
   ProfileFormScreen.edit({super.key, required AppUser this.existing})
       : _mode = _Mode.edit,
         uid = existing.uid,
@@ -61,7 +57,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
       ? widget.existing!.churchId
       : null;
 
-  /// The photo shown; [_newPhoto] is set only when the user picked one now.
   late Uint8List? _photo = widget.existing?.photo;
   Uint8List? _newPhoto;
   bool _photoMissing = false;
@@ -164,7 +159,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
     });
   }
 
-  /// The church can't be changed later, so confirm it once.
   Future<bool> _confirmChurch() async {
     final ok = await showDialog<bool>(
       context: context,
@@ -222,8 +216,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
       final email = _email.text.trim().toLowerCase();
       var uid = widget.uid;
       if (_isSignup) {
-        // Firebase allows only one account per email address; a reused
-        // email fails here with 'email-already-in-use'.
         final cred = await FirebaseAuth.instance
             .createUserWithEmailAndPassword(email: email, password: _password.text);
         uid = cred.user!.uid;
@@ -240,7 +232,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
       );
       if (!mounted) return;
       if (_isSignup) {
-        // Back to the root, where AuthGate now shows the home screen.
         Navigator.of(context).popUntil((r) => r.isFirst);
       }
     } on FirebaseAuthException catch (e) {
@@ -280,7 +271,6 @@ class _ProfileFormScreenState extends State<ProfileFormScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
             children: [
-              // Profile picture
               Center(
                 child: Pressable(
                   onTap: _busy ? null : _pickPhoto,

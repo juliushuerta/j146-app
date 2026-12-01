@@ -1,10 +1,3 @@
-# Finishes the J146 project once the Flutter SDK is installed:
-# generates the android/ and ios/ folders, adds camera permissions,
-# raises the Android minimum version Firebase needs, and fetches packages.
-# Safe to re-run.
-#
-# Usage (from this folder):  powershell -ExecutionPolicy Bypass -File .\setup.ps1
-
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
@@ -12,11 +5,9 @@ if (-not (Get-Command flutter -ErrorAction SilentlyContinue)) {
     Write-Error 'Flutter is not on PATH. Install it first (see README.md), then open a new terminal.'
 }
 
-# Creates only missing files; existing lib/ and pubspec.yaml are kept.
 flutter create --org com.joules --project-name joules --platforms android,ios .
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-# flutter create adds a sample test for a counter app that doesn't exist here.
 $sampleTest = 'test\widget_test.dart'
 if ((Test-Path $sampleTest) -and (Select-String -Path $sampleTest -Pattern 'MyApp' -Quiet)) {
     Remove-Item $sampleTest
@@ -24,7 +15,6 @@ if ((Test-Path $sampleTest) -and (Select-String -Path $sampleTest -Pattern 'MyAp
 
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
-# Android: camera permission.
 $manifest = 'android\app\src\main\AndroidManifest.xml'
 $xml = [IO.File]::ReadAllText((Resolve-Path $manifest))
 if ($xml -notmatch 'android.permission.CAMERA') {
@@ -33,7 +23,6 @@ if ($xml -notmatch 'android.permission.CAMERA') {
     Write-Host 'Added CAMERA permission to AndroidManifest.xml'
 }
 
-# Android: Firebase and the scanner need Android 6.0 (API 23) or newer.
 foreach ($gradle in 'android\app\build.gradle.kts', 'android\app\build.gradle') {
     if (-not (Test-Path $gradle)) { continue }
     $g = [IO.File]::ReadAllText((Resolve-Path $gradle))
@@ -48,7 +37,6 @@ foreach ($gradle in 'android\app\build.gradle.kts', 'android\app\build.gradle') 
     }
 }
 
-# iOS: camera usage description (shown in the permission prompt).
 $plist = 'ios\Runner\Info.plist'
 $text = [IO.File]::ReadAllText((Resolve-Path $plist))
 if ($text -notmatch 'NSCameraUsageDescription') {

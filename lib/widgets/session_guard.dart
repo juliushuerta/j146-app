@@ -3,9 +3,6 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-/// Signs the user out after [timeout] with no touches, or when the app comes
-/// back after being in the background for [timeout] or longer. On any
-/// sign-out it closes open pages so the login screen is what's showing.
 class SessionGuard extends StatefulWidget {
   const SessionGuard({
     super.key,
@@ -53,8 +50,6 @@ class _SessionGuardState extends State<SessionGuard>
       _resetIdle();
     } else {
       _idle?.cancel();
-      // Close any pages opened on top of the home screen (scanner, details…)
-      // so the login screen underneath is visible.
       if (wasSignedIn) {
         widget.navigatorKey.currentState?.popUntil((r) => r.isFirst);
       }
@@ -104,7 +99,6 @@ class _SessionGuardState extends State<SessionGuard>
 
   @override
   Widget build(BuildContext context) {
-    // Any touch anywhere counts as activity.
     return Listener(
       behavior: HitTestBehavior.translucent,
       onPointerDown: (_) => _resetIdle(),

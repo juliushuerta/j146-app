@@ -32,7 +32,6 @@ class _LoginScreenState extends State<LoginScreen> {
         email: _email.text.trim(),
         password: _password.text,
       );
-      // AuthGate switches screens when sign-in succeeds.
     } on FirebaseAuthException catch (e) {
       if (mounted) showSnack(context, authErrorMessage(e));
     } finally {

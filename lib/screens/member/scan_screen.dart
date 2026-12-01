@@ -26,7 +26,6 @@ class _ScanScreenState extends State<ScanScreen> {
 
   bool _busy = false;
 
-  /// Set after a successful check-in, when this page is closing.
   bool _done = false;
   String? _lastRaw;
   DateTime _lastHandledAt = DateTime.fromMillisecondsSinceEpoch(0);
@@ -41,8 +40,6 @@ class _ScanScreenState extends State<ScanScreen> {
     if (_busy || capture.barcodes.isEmpty) return;
     final raw = capture.barcodes.first.rawValue;
 
-    // Ignore the same code for a few seconds after handling it, so a QR
-    // still in front of the camera doesn't trigger again right away.
     final recent =
         DateTime.now().difference(_lastHandledAt) < const Duration(seconds: 3);
     if (raw == _lastRaw && recent) return;
@@ -174,7 +171,6 @@ class _ConfirmSheet extends StatelessWidget {
   final ChurchService? service;
   final bool alreadyCheckedIn;
 
-  /// The member's church originated; any church's service can be attended.
   final String homeChurchId;
 
   @override

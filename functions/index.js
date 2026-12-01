@@ -1,8 +1,3 @@
-// Sends a push notification when an admin creates an announcement or event
-// with "Notify members" switched on.
-//
-// Deploy:  firebase deploy --only functions   (needs the Blaze plan)
-
 const { onDocumentCreated } = require("firebase-functions/v2/firestore");
 const { logger } = require("firebase-functions");
 const { initializeApp } = require("firebase-admin/app");
@@ -10,11 +5,8 @@ const { getMessaging } = require("firebase-admin/messaging");
 
 initializeApp();
 
-// Event times are shown in the churches' local time.
 const TIME_ZONE = "Asia/Manila";
 
-// Keep in sync with Push.topicFor in lib/data/push.dart.
-// churchId is "all" or a church id such as "church-1".
 const topicFor = (churchId) => `posts-${churchId}`;
 
 const NOTIFY_KINDS = new Set(["announcement", "event"]);

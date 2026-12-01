@@ -32,7 +32,6 @@ class LoadingView extends StatelessWidget {
       const Center(child: CircularProgressIndicator());
 }
 
-/// Shown when a Firestore stream fails (often a missing rule or no network).
 class ErrorView extends StatelessWidget {
   const ErrorView({super.key, required this.error});
 

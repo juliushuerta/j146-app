@@ -21,7 +21,6 @@ class _ServicesScreenState extends State<ServicesScreen> {
   final _services = Db.watchServices();
   String? _churchId;
 
-  /// Bumped after returning from a service so attendee counts refetch.
   int _refresh = 0;
 
   Future<void> _open(ChurchService s) async {

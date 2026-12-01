@@ -1,6 +1,5 @@
 rules_version = '2';
 
-// Paste this into Firebase console → Firestore Database → Rules → Publish.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -13,18 +12,11 @@ service cloud.firestore {
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
-    // Member profiles. Members can't make themselves admin; set
-    // role: "admin" by hand in the Firebase console.
-    //
-    // A profile picture is required at sign-up (stored as a small base64
-    // JPEG in "photo"). The church is chosen once: members can never change
-    // churchId or email afterwards; only admins can.
     function validPhoto(data) {
       return data.photo is string && data.photo.size() > 100
         && data.photo.size() < 300000;
     }
 
-    // First name, last name and phone are required on every new profile.
     function requiredText(data, field) {
       return data[field] is string && data[field].size() > 0;
     }
@@ -48,20 +40,16 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Services (one QR code each). Only admins create or change them.
     match /services/{serviceId} {
       allow read: if signedIn();
       allow write: if isAdmin();
     }
 
-    // Home feed posts (announcements, events, verses).
     match /announcements/{postId} {
       allow read: if signedIn();
       allow write: if isAdmin();
     }
 
-    // Check-ins. The document id is "{serviceId}_{uid}", so a second check-in
-    // to the same service would be an update, which is never allowed.
     match /attendance/{recordId} {
       allow get: if isAdmin() ||
         (signedIn() && recordId.matches('.+_' + request.auth.uid));

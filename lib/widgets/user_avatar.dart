@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import 'pressable.dart';
 
-/// The member's profile picture in a circle, or their initial if none.
 class UserAvatar extends StatelessWidget {
   const UserAvatar({
     super.key,

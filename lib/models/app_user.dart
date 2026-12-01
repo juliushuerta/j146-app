@@ -5,7 +5,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../utils.dart';
 
-/// A member's profile, stored at `users/{uid}`.
 class AppUser {
   const AppUser({
     required this.uid,
@@ -26,16 +25,12 @@ class AppUser {
   final String phone;
   final DateTime? dateOfBirth;
 
-  /// Chosen once at sign-up; only an admin can change it afterwards.
   final String churchId;
 
-  /// 'member' or 'admin'. Admins are set in the Firebase console.
   final String role;
 
-  /// Small square JPEG of the profile picture (stored as base64).
   final Uint8List? photo;
 
-  /// "First Last". Also stored as `name` for sorting and older screens.
   String get name => '$firstName $lastName'.trim();
 
   bool get isAdmin => role == 'admin';
@@ -45,7 +40,6 @@ class AppUser {
 
   factory AppUser.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? const {};
-    // Accounts made before first/last names were separate only have `name`.
     final full = (d['name'] as String? ?? '').trim();
     final space = full.indexOf(' ');
     final first = d['firstName'] as String? ??

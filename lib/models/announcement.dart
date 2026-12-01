@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-/// The kinds of posts admins can make.
 enum PostKind {
   announcement('Announcement', Icons.campaign),
   event('Event', Icons.event),
@@ -16,7 +15,6 @@ enum PostKind {
       values.firstWhere((k) => k.name == s, orElse: () => announcement);
 }
 
-/// A post on the home feed, stored at `announcements/{id}`.
 class Announcement {
   const Announcement({
     required this.id,
@@ -31,25 +29,21 @@ class Announcement {
     this.author = '',
   });
 
-  /// Use as [churchId] for posts shown to every church.
   static const allChurches = 'all';
 
   final String id;
   final PostKind kind;
 
-  /// For a verse, this is the reference, such as "John 3:16".
   final String title;
   final String body;
   final String churchId;
   final bool pinned;
   final DateTime createdAt;
 
-  /// Events only.
   final DateTime? eventAt;
   final String location;
   final String author;
 
-  /// An event whose day is over (it stays visible for the whole event day).
   bool get isPastEvent {
     if (kind != PostKind.event || eventAt == null) return false;
     final now = DateTime.now();
