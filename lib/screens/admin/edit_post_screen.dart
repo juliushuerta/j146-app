@@ -28,9 +28,13 @@ class _EditPostScreenState extends State<EditPostScreen> {
       widget.existing?.churchId ?? Announcement.allChurches;
   late bool _pinned = widget.existing?.pinned ?? false;
   late DateTime? _eventAt = widget.existing?.eventAt;
+  bool _notify = true;
   bool _busy = false;
 
   bool get _isNew => widget.existing == null;
+
+  /// Only new announcements and events can send a push.
+  bool get _canNotify => _isNew && _kind != PostKind.verse;
 
   @override
   void dispose() {
@@ -74,9 +78,11 @@ class _EditPostScreenState extends State<EditPostScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
-      await Db.saveAnnouncement(widget.existing?.id, _draft());
+      final notify = _canNotify && _notify;
+      await Db.saveAnnouncement(widget.existing?.id, _draft(), notify: notify);
       if (!mounted) return;
-      showSnack(context, _isNew ? 'Posted' : 'Saved');
+      showSnack(context,
+          _isNew ? (notify ? 'Posted and members notified' : 'Posted') : 'Saved');
       Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
@@ -231,6 +237,16 @@ class _EditPostScreenState extends State<EditPostScreen> {
               value: _pinned,
               onChanged: (v) => setState(() => _pinned = v),
             ),
+            if (_canNotify)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Notify members'),
+                subtitle: Text(_churchId == Announcement.allChurches
+                    ? 'Send a push notification to all churches'
+                    : 'Send a push notification to ${churchName(_churchId)}'),
+                value: _notify,
+                onChanged: (v) => setState(() => _notify = v),
+              ),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: _busy ? null : _save,

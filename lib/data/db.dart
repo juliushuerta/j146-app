@@ -135,11 +135,17 @@ class Db {
           return b.createdAt.compareTo(a.createdAt);
         }));
 
-  /// Admin only. Creates the post when [id] is null.
-  static Future<void> saveAnnouncement(String? id, Announcement a) {
+  /// Admin only. Creates the post when [id] is null. With [notify], the
+  /// Cloud Function in functions/ sends a push to the post's church (new
+  /// announcements and events only; edits never notify).
+  static Future<void> saveAnnouncement(String? id, Announcement a,
+      {bool notify = false}) {
     if (id == null) {
-      return _announcements
-          .add({...a.toData(), 'createdAt': FieldValue.serverTimestamp()});
+      return _announcements.add({
+        ...a.toData(),
+        'notify': notify,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
     }
     return _announcements.doc(id).update(a.toData());
   }

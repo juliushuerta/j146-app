@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../churches.dart';
 import '../../data/db.dart';
+import '../../data/push.dart';
 import '../../models/announcement.dart';
 import '../../models/app_user.dart';
 import '../../models/attendance.dart';
@@ -33,6 +34,21 @@ class _MemberHomeState extends State<MemberHome> {
   late final Stream<List<Attendance>> _attendance =
       Db.watchForMember(widget.user.uid);
   final Stream<List<Announcement>> _posts = Db.watchAnnouncements();
+
+  @override
+  void initState() {
+    super.initState();
+    Push.subscribeMember(widget.user.churchId);
+  }
+
+  @override
+  void didUpdateWidget(MemberHome old) {
+    super.didUpdateWidget(old);
+    // An admin moved this member to another church.
+    if (old.user.churchId != widget.user.churchId) {
+      Push.subscribeMember(widget.user.churchId);
+    }
+  }
 
   void _scan() => Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => ScanScreen(user: widget.user)));

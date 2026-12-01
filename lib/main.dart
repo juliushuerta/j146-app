@@ -2,6 +2,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import 'data/push.dart';
 import 'firebase_options.dart';
 import 'screens/auth_gate.dart';
 import 'theme.dart';
@@ -19,6 +20,7 @@ Future<void> main() async {
   try {
     await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform);
+    await Push.init(_messengerKey);
     // Every fresh start of the app begins at the login screen.
     await FirebaseAuth.instance.signOut();
     signedOut = FirebaseAuth.instance.authStateChanges().first;

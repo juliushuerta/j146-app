@@ -88,6 +88,42 @@ Run the unit tests with `flutter test`.
 
 Members can't make themselves admin: the security rules block it.
 
+## 6. Push notifications for new posts
+
+When an admin creates an **announcement** or **event** with **Notify members**
+on (the default), members get a push notification. A post for one church only
+notifies that church; a post for all churches notifies everyone. Edits and
+verses never notify, and admins' phones don't receive them.
+
+How it works: each member's phone subscribes to the FCM topics `posts-all`
+and `posts-<churchId>` when they log in. The Cloud Function in `functions/`
+runs when a post is created and sends to the matching topic.
+
+One-time setup (project owner):
+
+1. Switch the Firebase project to the **Blaze** plan (Cloud Functions need it;
+   this usage stays within the free allowance).
+2. Install Node.js 22 (https://nodejs.org) and the Firebase CLI:
+   `npm install -g firebase-tools`, then `firebase login`.
+3. Deploy the function:
+   ```
+   cd functions
+   npm install
+   cd ..
+   firebase deploy --only functions
+   ```
+4. **iOS only** (on a Mac): in Xcode open `ios/Runner.xcworkspace`, select
+   *Runner → Signing & Capabilities*, add **Push Notifications** and
+   **Background Modes → Remote notifications**. Then create an APNs key in the
+   Apple Developer portal and upload it in Firebase console → Project settings
+   → Cloud Messaging.
+
+Android needs no extra setup. Members are asked for notification permission
+the first time they log in.
+
+To test: log in as a member on a phone, put the app in the background, then
+create a post as an admin. Logs: `firebase functions:log`.
+
 ## How a service works
 
 1. An admin taps **New service**, picks the church, name, date and time, and

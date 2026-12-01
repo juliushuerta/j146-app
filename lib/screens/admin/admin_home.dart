@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/push.dart';
 import '../../models/app_user.dart';
 import '../../widgets/profile_menu.dart';
 import 'announcements_screen.dart';
@@ -17,6 +18,12 @@ class AdminHome extends StatefulWidget {
 
 class _AdminHomeState extends State<AdminHome> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Push.unsubscribeAll();
+  }
 
   @override
   Widget build(BuildContext context) {
